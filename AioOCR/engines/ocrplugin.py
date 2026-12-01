@@ -1,7 +1,6 @@
 # coding=utf-8
 """
 OCRPlugin: common base class for all OCR engines.
-
 Every engine subclass only has to:
   1. call ``super().__init__(*args, **kwargs)``
   2. implement ``_run(image)`` returning a list of word dicts:
@@ -12,8 +11,8 @@ result (lines, overlay, ParsedText) so every plugin returns the
 exact same structure.
 """
 from os.path import exists, isfile
-from io import BytesIO
 from time import sleep
+from io import BytesIO
 
 try:
     from urlparse import urlparse  # Python 2
@@ -22,7 +21,11 @@ except ImportError:
 
 
 def is_url(text):
-    """Return True when *text* looks like an http(s) URL."""
+    """
+    Return True when *text* looks like an http(s) URL.
+    :param text: str | unicode
+    :return: bool
+    """
     if not isinstance(text, str):
         return False
     try:
@@ -824,13 +827,12 @@ class OCRPlugin(object):
 
 
 class LanguageHintPlugin(object):
-    MULTI_LANGUAGE = True  # "The text is in English, French and Arabic"
-
     """
     Mixin for vision-language engines: they detect the language themselves (``'auto'``), and a chosen language is sent
     to the model as a hint in the prompt (see ``OCRPlugin.languageHint``), which helps on ambiguous scripts. List it
     before ``OCRPlugin`` in the bases: ``class GeminiOcr(LanguageHintPlugin, OCRPlugin)``.
     """
+    MULTI_LANGUAGE = True  # "The text is in English, French and Arabic"
     LANGUAGE_HINT = True
 
     @classmethod
