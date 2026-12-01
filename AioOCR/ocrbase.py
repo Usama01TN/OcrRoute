@@ -3,10 +3,6 @@
 None
 """
 from importlib import import_module
-from os.path import dirname
-from sys import path
-
-path.append(dirname(__file__))
 
 
 class OcrBase(object):
@@ -24,7 +20,8 @@ class OcrBase(object):
             requests.update(p)
         self.__m_requests = requests
 
-    def engines(self):
+    @staticmethod
+    def engines():
         """
         :return: list[str | unicode]
         """
@@ -32,10 +29,20 @@ class OcrBase(object):
 
     @staticmethod
     def createObject(className, **kwargs):
+        """
+        :param className: str | unicode
+        :param kwargs: any
+        :return: OCRPlugin
+        """
         cls = getattr(import_module('__init__'), className)
         return cls(**kwargs)
 
     def parse(self, *args, **kwargs):
+        """
+        :param args: any
+        :param kwargs: any
+        :return: dict
+        """
         requests = dict(kwargs)
         for p in args:
             requests.update(p)
@@ -45,7 +52,7 @@ class OcrBase(object):
             for a in requests[x]:
                 obj = OcrBase.createObject(x, **a)
                 result = obj.parse()
-                print(obj.getLastError())
+                # print(obj.getLastError())
                 if not obj.getLastError():
                     return result
         emptyObj = OcrBase.createObject('OCRPlugin')
